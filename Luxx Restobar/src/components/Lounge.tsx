@@ -37,8 +37,12 @@ export default function Lounge() {
         </header>
 
         <div className="cards">
-          {CARDS.map((c) => (
-            <article key={c.title} className="card reveal">
+          {CARDS.map((c, i) => (
+            <article
+              key={c.title}
+              className="card reveal"
+              style={{ transitionDelay: `${i * 65}ms` }}
+            >
               <span className="card__icon" aria-hidden="true">
                 {c.icon}
               </span>
@@ -49,6 +53,12 @@ export default function Lounge() {
         </div>
 
         <div className="banner reveal">
+          <img
+            className="banner__image"
+            src="/Images/indoor-windows-view.png"
+            alt="Luxx Restobar indoor windows view"
+            loading="lazy"
+          />
           <div>
             <p className="eyebrow">Open late</p>
             <h3>Thursday – Sunday until 2:00 AM</h3>

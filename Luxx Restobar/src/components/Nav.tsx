@@ -32,7 +32,7 @@ export default function Nav() {
     <header className={`nav${scrolled ? ' nav--solid' : ''}`}>
       <div className="container nav__bar">
         <a href="#top" className="logo" onClick={close} aria-label="Luxx Restobar, back to top">
-          <span className="logo__mark" aria-hidden="true">L</span>
+          <img className="logo__img" src="/Images/Logo.png" alt="" aria-hidden="true" />
           LUXX <span>RESTOBAR</span>
         </a>
 

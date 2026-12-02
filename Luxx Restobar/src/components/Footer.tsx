@@ -9,6 +9,7 @@ export default function Footer() {
       <div className="container footer__grid">
         <div>
           <p className="logo logo--footer">
+            <img className="logo__img" src="/Images/Logo.png" alt="" aria-hidden="true" />
             LUXX <span>RESTOBAR</span>
           </p>
           <p className="footer__tag">

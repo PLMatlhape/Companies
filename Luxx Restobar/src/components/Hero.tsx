@@ -20,39 +20,43 @@ export default function Hero() {
       </div>
 
       <div className="container hero__inner">
-        <p className={`status${status.open ? ' status--open' : ''}`} role="status">
-          <span className="status__dot" aria-hidden="true" />
-          <strong>{status.headline}</strong> {status.detail}
-          <span className="status__sep" aria-hidden="true">·</span>
-          <span>{todayHoursText()}</span>
-          <span className="status__sep" aria-hidden="true">·</span>
-          <span>Carlswald, Midrand</span>
-        </p>
+        <div className="hero__copy">
+          <p className={`status reveal${status.open ? ' status--open' : ''}`} role="status">
+            <span className="status__dot" aria-hidden="true" />
+            <strong>{status.headline}</strong> {status.detail}
+            <span className="status__sep" aria-hidden="true">·</span>
+            <span>{todayHoursText()}</span>
+            <span className="status__sep" aria-hidden="true">·</span>
+            <span>Carlswald, Midrand</span>
+          </p>
 
-        <h1 className="hero__title">
-          Authentic South African Flavour Meets{' '}
-          <em>Late-Night Midrand Vibes.</em>
-        </h1>
+          <h1 className="hero__title reveal">
+            Authentic South African Flavour Meets{' '}
+            <em>Late-Night Midrand Vibes.</em>
+          </h1>
 
-        <p className="hero__lead">
-          Hearty traditional cuisine, big sharing platters and a weekend lounge that
-          keeps going until 2 AM, all at Carlswald Decor Centre.
-        </p>
+          <p className="hero__lead reveal">
+            Hearty traditional cuisine, big sharing platters and a weekend lounge that
+            keeps going until 2 AM, all at Carlswald Decor Centre.
+          </p>
 
-        <div className="hero__cta">
-          <a href="#menu" className="btn btn--gold btn--lg">
-            Explore the Menu
-          </a>
-          <a href="#book" className="btn btn--outline btn--lg">
-            Reserve a Table
-          </a>
+          <div className="hero__cta-shell reveal">
+            <div className="hero__cta">
+              <a href="#menu" className="btn btn--gold btn--lg">
+                Explore the Menu
+              </a>
+              <a href="#book" className="btn btn--outline btn--lg">
+                Reserve a Table
+              </a>
+            </div>
+          </div>
+
+          <ul className="chips reveal" aria-label="Services">
+            {SERVICES.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
         </div>
-
-        <ul className="chips" aria-label="Services">
-          {SERVICES.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
       </div>
     </section>
   )

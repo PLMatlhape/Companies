@@ -13,9 +13,19 @@ export default function Gallery() {
         </header>
 
         <ul className="gallery">
-          {GALLERY.map((t) => (
-            <li key={t.id} className={`tile tile--${t.span} tile--${t.id} reveal`}>
-              {t.image && <img src={t.image} alt={t.label} loading="lazy" />}
+          {GALLERY.map((t, i) => (
+            <li
+              key={t.id}
+              className={`tile tile--${t.span} tile--${t.id} reveal`}
+              style={{ transitionDelay: `${i * 70}ms` }}
+            >
+              {t.image && (
+                <img
+                  src={t.image}
+                  alt={t.label}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                />
+              )}
               <div className="tile__label">
                 <strong>{t.label}</strong>
                 <span>{t.caption}</span>

@@ -205,6 +205,13 @@ ul {
   font-size: 1rem;
   letter-spacing: 0;
 }
+.logo__img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+}
 .nav__links {
   display: none;
 }
@@ -274,6 +281,7 @@ ul {
   align-items: center;
   overflow: hidden;
   background:
+    linear-gradient(90deg, rgba(15, 17, 21, 0.88) 0%, rgba(15, 17, 21, 0.56) 52%, rgba(15, 17, 21, 0.78) 100%),
     linear-gradient(180deg, rgba(15, 17, 21, 0.2) 0%, var(--bg) 100%),
     radial-gradient(120% 80% at 80% 0%, #2a1c0a 0%, transparent 60%),
     var(--bg);
@@ -283,9 +291,23 @@ ul {
   inset: 0;
   z-index: -1;
   background-image:
-    repeating-linear-gradient(115deg, rgba(245, 158, 11, 0.035) 0 2px, transparent 2px 22px);
-  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+    linear-gradient(90deg, rgba(15, 17, 21, 0.9) 0%, rgba(15, 17, 21, 0.62) 58%, rgba(15, 17, 21, 0.82) 100%),
+    linear-gradient(180deg, rgba(15, 17, 21, 0.15) 0%, rgba(15, 17, 21, 0.4) 70%, var(--bg) 100%),
+    url('/Images/Landing-Page.png');
+  background-size: cover, cover, cover;
+  background-position: center, center, center 48%;
+  transform: scale(1.01);
+  animation: heroBackgroundReveal 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes heroBackgroundReveal {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1.01); }
+}
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(115deg, rgba(245, 158, 11, 0.035) 0 2px, transparent 2px 22px);
 }
 .glow {
   position: absolute;
@@ -327,9 +349,13 @@ ul {
 }
 
 .hero__inner {
-  display: grid;
-  gap: 1.5rem;
+  display: flex;
+  max-width: 1160px;
+  align-items: center;
   justify-items: start;
+}
+.hero__copy {
+  max-width: 760px;
 }
 .status {
   display: inline-flex;
@@ -389,6 +415,9 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+.hero__cta-shell {
+  width: 100%;
 }
 .chips {
   display: flex;
@@ -623,6 +652,8 @@ ul {
   font-size: 0.95rem;
 }
 .banner {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: 1.25rem;
   align-items: center;
@@ -637,6 +668,23 @@ ul {
 .banner h3 {
   font-size: clamp(1.4rem, 4.5vw, 2rem);
   margin-top: 0.3rem;
+}
+.banner > * {
+  position: relative;
+  z-index: 1;
+}
+.banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.22;
+  z-index: 0;
+  transition: transform 0.8s ease;
+}
+.banner:hover .banner__image {
+  transform: scale(1.05);
 }
 
 /* ───────── Gallery ───────── */
@@ -1026,6 +1074,24 @@ ul {
   }
   .section {
     padding: 6.5rem 0;
+  }
+  .hero__inner {
+    display: flex;
+    max-width: 1160px;
+    align-items: center;
+    justify-items: start;
+  }
+  .hero__copy {
+    max-width: 760px;
+  }
+  .hero__cta-shell {
+    width: auto;
+    padding: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgba(248, 250, 252, 0.16);
+    background: rgba(15, 17, 21, 0.34);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
   }
   .cards {
     grid-template-columns: repeat(4, 1fr);
