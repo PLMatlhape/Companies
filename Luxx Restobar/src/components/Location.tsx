@@ -1,4 +1,5 @@
-import { BUSINESS, HOURS } from '../data'
+import { BUSINESS, HOURS, PHOTOS } from '../data'
+import Picture from './Picture'
 
 export default function Location() {
   return (
@@ -49,6 +50,11 @@ export default function Location() {
               Galaun Drive and Fifth Street. Need step-free access or a particular
               table? Call or WhatsApp ahead and we&rsquo;ll arrange it.
             </p>
+
+            <figure className="location__photo">
+              <Picture photo={PHOTOS.frontCars} sizes="(min-width: 900px) 40vw, 100vw" />
+              <figcaption>Look for the glowing Luxx sign at Carlswald Decor Centre.</figcaption>
+            </figure>
 
             <h3>Call Us</h3>
             <p>

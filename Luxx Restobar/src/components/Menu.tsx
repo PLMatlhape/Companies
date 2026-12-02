@@ -1,22 +1,37 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useEffect, useState, type KeyboardEvent } from 'react'
 import { MENU, type MenuItem } from '../data'
+import Picture from './Picture'
 
-type Portion = 'full' | 'meat'
+export const MENU_TAB_EVENT = 'luxx:menu-tab'
 
-function priceFor(item: MenuItem, portion: Portion) {
-  if (item.price) return { value: item.price, tag: null }
-  const value = portion === 'full' ? item.full : item.meat
-  return {
-    value: value ?? '',
-    tag: portion === 'full' ? 'Full meal' : 'Meat only',
+function Price({ item }: { item: MenuItem }) {
+  if (item.options) {
+    return (
+      <div className="dish__price dish__price--multi">
+        {item.options.map((o) => (
+          <span key={o.label}>
+            <small>{o.label}</small> {o.price}
+          </span>
+        ))}
+      </div>
+    )
   }
+  return <div className="dish__price">{item.price}</div>
 }
 
 export default function Menu() {
   const [active, setActive] = useState(MENU[0].id)
-  const [portion, setPortion] = useState<Portion>('full')
-
   const category = MENU.find((c) => c.id === active) ?? MENU[0]
+
+  // Other sections (e.g. gallery tiles) can jump straight to a menu tab.
+  useEffect(() => {
+    const onTab = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      if (MENU.some((c) => c.id === id)) setActive(id)
+    }
+    window.addEventListener(MENU_TAB_EVENT, onTab)
+    return () => window.removeEventListener(MENU_TAB_EVENT, onTab)
+  }, [])
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
@@ -41,11 +56,11 @@ export default function Menu() {
           <p className="eyebrow">The Menu</p>
           <h2>Cooked slow. Served proud.</h2>
           <p className="section__lead">
-            Pick your plate, choose your portion and come hungry.
+            Pick a category, scan the prices and come hungry. Prices in rand.
           </p>
         </header>
 
-        <div className="menu reveal">
+        <div className="carte reveal">
           <div className="tabs" role="tablist" aria-label="Menu categories">
             {MENU.map((c, i) => (
               <button
@@ -69,75 +84,62 @@ export default function Menu() {
             id="menu-panel"
             role="tabpanel"
             aria-labelledby={`tab-${category.id}`}
-            className="menu__panel"
+            className="carte__panel"
           >
-            <div className="menu__top">
-              <p className="menu__blurb">{category.blurb}</p>
-
-              {category.hasPortions && (
-                <div className="toggle" role="group" aria-label="Portion type">
-                  <button
-                    type="button"
-                    aria-pressed={portion === 'full'}
-                    className={portion === 'full' ? 'is-on' : ''}
-                    onClick={() => setPortion('full')}
-                  >
-                    Full Meal
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={portion === 'meat'}
-                    className={portion === 'meat' ? 'is-on' : ''}
-                    onClick={() => setPortion('meat')}
-                  >
-                    Meat Only
-                  </button>
+            <aside className="carte__photo" aria-hidden="true">
+              {MENU.map((c) => (
+                <div key={c.id} className={`carte__shot${c.id === active ? ' is-active' : ''}`}>
+                  <Picture photo={c.photo} focus={c.focus} sizes="(min-width: 900px) 34vw, 100vw" />
                 </div>
+              ))}
+              <div className="carte__photo-shade" />
+              <p className="carte__photo-title">{category.title}</p>
+            </aside>
+
+            {/* key restarts the fade-in whenever the category changes */}
+            <div className="carte__body" key={category.id}>
+              <p className="carte__blurb">{category.blurb}</p>
+
+              {category.includes && (
+                <p className="carte__includes">{category.includes}</p>
               )}
-            </div>
 
-            {category.hasPortions && (
-              <p className="menu__legend">
-                {portion === 'full' ? (
-                  <>
-                    <b>Full Meal</b> is served with your choice of pap, samp or dombolo,
-                    plus sides.
-                  </>
-                ) : (
-                  <>
-                    <b>Meat Only</b> is the meat portion on its own. Add starches and
-                    sides separately.
-                  </>
-                )}
-              </p>
-            )}
-
-            {groups.map((g, gi) => (
-              <div key={g.name ?? gi} className="menu__group">
-                {g.name && <h3 className="menu__group-title">{g.name}</h3>}
-                <ul className="menu__list">
-                  {g.items.map((item) => {
-                    const { value, tag } = priceFor(
-                      item,
-                      category.hasPortions ? portion : 'full',
-                    )
-                    return (
-                      <li key={item.name} className="dish">
+              {groups.map((g, gi) => (
+                <div key={g.name ?? gi} className="carte__group">
+                  {g.name && (
+                    <>
+                      <h3 className="carte__group-title">{g.name}</h3>
+                      {category.groupNotes?.[g.name] && (
+                        <p className="carte__group-note">{category.groupNotes[g.name]}</p>
+                      )}
+                    </>
+                  )}
+                  <ul>
+                    {g.items.map((item, i) => (
+                      <li
+                        key={item.name}
+                        className="dish"
+                        style={{ '--i': i } as React.CSSProperties}
+                      >
                         <div className="dish__main">
-                          <h4>{item.name}</h4>
-                          <p>{item.note}</p>
+                          <h4>
+                            {item.name}
+                            {item.badge && <span className="dish__badge">{item.badge}</span>}
+                          </h4>
+                          {item.note && <p>{item.note}</p>}
                         </div>
-                        <span className="dish__dots" aria-hidden="true" />
-                        <div className="dish__price">
-                          <span>{value}</span>
-                          {tag && <small>{tag}</small>}
-                        </div>
+                        <Price item={item} />
                       </li>
-                    )
-                  })}
-                </ul>
-              </div>
-            ))}
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+              <p className="carte__foot">
+                Prices may change. Call <a href="tel:+27660161939">066 016 1939</a> to order or
+                confirm.
+              </p>
+            </div>
           </div>
         </div>
       </div>

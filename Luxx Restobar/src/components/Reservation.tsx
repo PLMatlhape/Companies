@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { BUSINESS } from '../data'
+import { BUSINESS, PHOTOS } from '../data'
+import Picture from './Picture'
 import { prettyDate, slotsForDate, todayISO, waLink } from '../lib'
 
 interface FormState {
@@ -64,7 +65,10 @@ export default function Reservation() {
   const err = (k: keyof FormState) => errors[k]
 
   return (
-    <section id="book" className="section section--alt">
+    <section id="book" className="section section--alt section--photo">
+      <div className="section__bg" aria-hidden="true">
+        <Picture photo={PHOTOS.indoor} focus="50% 50%" sizes="100vw" />
+      </div>
       <div className="container book">
         <header className="section__head book__intro reveal">
           <p className="eyebrow">Reservations & Platters</p>
@@ -169,7 +173,7 @@ export default function Reservation() {
             <textarea
               id="f-note"
               rows={3}
-              placeholder="Birthday, corporate lunch, Mega Shisanyama Platter for 6…"
+              placeholder="Birthday, corporate lunch, Mega Chesanyama Platter for 8…"
               value={form.note}
               onChange={(e) => set('note', e.target.value)}
             />
