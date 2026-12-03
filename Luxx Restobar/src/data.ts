@@ -12,14 +12,12 @@ export const BUSINESS = {
   instagramHandle: '@luxx_restobar',
   instagramUrl: 'https://www.instagram.com/luxx_restobar/',
   addressLines: [
-    'Shop B24, Carlswald Decor Centre',
-    'Cnr Harry Galaun Dr & Fifth St',
-    'Midrand, 1685',
+    'Shop B24, Carlswald Decor Center, Harry Galaun Dr & 5th Rd, Halfway Gardens, Midrand, South Africa',
   ],
   mapEmbed:
-    'https://www.google.com/maps?q=Carlswald+Decor+Centre,+Harry+Galaun+Dr,+Midrand&output=embed',
+    'https://www.google.com/maps?q=Shop+B24,+Carlswald+Decor+Center,+Harry+Galaun+Dr+%26+5th+Rd,+Halfway+Gardens,+Midrand,+South+Africa&output=embed',
   mapLink:
-    'https://www.google.com/maps/search/?api=1&query=Carlswald+Decor+Centre+Harry+Galaun+Dr+Midrand',
+    'https://www.google.com/maps/search/?api=1&query=Shop+B24,+Carlswald+Decor+Center,+Harry+Galaun+Dr+%26+5th+Rd,+Halfway+Gardens,+Midrand,+South+Africa',
   // TODO: replace with the direct store links once Luxx is listed.
   uberEatsUrl: 'https://www.ubereats.com/za/search?q=Luxx%20Restobar',
   mrDUrl: 'https://www.mrdfood.com/',
@@ -37,18 +35,53 @@ export interface TradingHours {
 
 export const HOURS: TradingHours[] = [
   {
-    label: 'Monday – Wednesday',
-    open: '12:00 PM',
-    close: '12:00 AM',
-    days: [1, 2, 3],
+    label: 'Thursday',
+    open: '12:00',
+    close: '02:00',
+    days: [4],
+    closeMinutes: 120,
+  },
+  {
+    label: 'Friday',
+    open: '12:00',
+    close: '02:00',
+    days: [5],
+    closeMinutes: 120,
+  },
+  {
+    label: 'Saturday',
+    open: '12:00',
+    close: '02:00',
+    days: [6],
+    closeMinutes: 120,
+  },
+  {
+    label: 'Sunday',
+    open: '12:00',
+    close: '02:00',
+    days: [0],
+    closeMinutes: 120,
+  },
+  {
+    label: 'Monday',
+    open: '12:00',
+    close: '00:00',
+    days: [1],
     closeMinutes: 0,
   },
   {
-    label: 'Thursday – Sunday',
-    open: '12:00 PM',
-    close: '2:00 AM',
-    days: [4, 5, 6, 0],
-    closeMinutes: 120,
+    label: 'Tuesday',
+    open: '12:00',
+    close: '00:00',
+    days: [2],
+    closeMinutes: 0,
+  },
+  {
+    label: 'Wednesday',
+    open: '12:00',
+    close: '00:00',
+    days: [3],
+    closeMinutes: 0,
   },
 ]
 
@@ -179,7 +212,7 @@ export const MENU: MenuCategory[] = [
     items: [
       {
         name: 'Luxx Green Salad',
-        note: 'Mixed greens, mixed peppers, julienne carrots, cucumber, olives, feta, red onion and tomatoes.',
+        note: 'Mixed greens, mixed peppers, julienne carrots, cucumber, olives, feta, red onion and tomatoes. Also referred to as Gushima Green Salad on some menus.',
         price: 'R35',
       },
       { name: 'Chips', price: 'R35' },
@@ -202,8 +235,8 @@ export const MENU: MenuCategory[] = [
       },
       {
         name: 'Grilled Prawns',
-        note: 'Served with a side of chips or salad.',
-        price: 'R85 – R95',
+        note: 'Served with a side of chips or salad. Some sources list this from R85.',
+        price: 'R95',
       },
       {
         name: 'Hake Fillet',
@@ -256,8 +289,8 @@ export const MENU: MenuCategory[] = [
       { name: 'Mala Mogodu', price: 'R100' },
       { name: 'Pork Trotters', price: 'R110' },
       { name: 'Half Skop (Sheep Head)', price: 'R120' },
-      { name: 'Lamb Curry', price: 'R130 – R150' },
-      { name: 'Pudi (Goat) Stew', price: 'R160 – R180' },
+      { name: 'Lamb Curry', price: 'R130 – R140 – R150' },
+      { name: 'Pudi (Goat) Stew', price: 'R160 – R170 – R180' },
     ],
   },
   {
@@ -311,25 +344,25 @@ export const MENU: MenuCategory[] = [
         group: 'Grill & seafood platters',
       },
       {
-        name: 'Platter for 3–4',
+        name: 'Platter 3–4 Pax',
         note: 'Choice of 3 starches, 4 proteins.',
         price: 'R440',
         group: 'Traditional meal platters',
       },
       {
-        name: 'Platter for 5–6',
+        name: 'Platter 5–6 Pax',
         note: 'Choice of 5 starches, 6 proteins.',
         price: 'R750',
         group: 'Traditional meal platters',
       },
       {
-        name: 'Platter for 7–8',
+        name: 'Platter 7–8 Pax',
         note: 'Choice of 7 starches, 8 proteins.',
         price: 'R900',
         group: 'Traditional meal platters',
       },
       {
-        name: 'Platter for 9–10',
+        name: 'Platter 9–10 Pax',
         note: 'Choice of 9 starches, 10 proteins.',
         price: 'R1200',
         group: 'Traditional meal platters',
@@ -352,6 +385,7 @@ export const MENU: MenuCategory[] = [
       { name: 'Pap', price: 'R15' },
       { name: 'Samp', price: 'R25' },
       { name: 'Dumpling / Dombolo', note: 'Portion of 2 pieces.', price: 'R30' },
+      { name: 'Gushima Green Salad', price: 'R35' },
     ],
   },
   {

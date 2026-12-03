@@ -1,5 +1,5 @@
-import { useEffect, useState, type KeyboardEvent } from 'react'
-import { MENU, type MenuItem } from '../data'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { MENU, PHOTOS, type MenuItem } from '../data'
 import Picture from './Picture'
 
 export const MENU_TAB_EVENT = 'luxx:menu-tab'
@@ -20,14 +20,42 @@ function Price({ item }: { item: MenuItem }) {
 }
 
 export default function Menu() {
+  const AUTO_SCROLL_MS = 5600
+  const MANUAL_PAUSE_MS = 5 * 60 * 1000
+
   const [active, setActive] = useState(MENU[0].id)
+  const [dishIndex, setDishIndex] = useState(0)
+  const [showInfo, setShowInfo] = useState(false)
+  const [isAutoPaused, setIsAutoPaused] = useState(false)
+  const pauseTimer = useRef<number | null>(null)
   const category = MENU.find((c) => c.id === active) ?? MENU[0]
+  const dishCount = category.items.length
+  const activeDish = category.items[dishIndex] ?? category.items[0]
+
+  const pauseAutoForManualSelection = () => {
+    setIsAutoPaused(true)
+    if (pauseTimer.current !== null) window.clearTimeout(pauseTimer.current)
+    pauseTimer.current = window.setTimeout(() => {
+      setIsAutoPaused(false)
+      pauseTimer.current = null
+    }, MANUAL_PAUSE_MS)
+  }
+
+  const selectCategory = (id: string, isManual = true) => {
+    setActive(id)
+    if (isManual) pauseAutoForManualSelection()
+  }
+
+  const selectDish = (index: number, isManual = true) => {
+    setDishIndex(index)
+    if (isManual) pauseAutoForManualSelection()
+  }
 
   // Other sections (e.g. gallery tiles) can jump straight to a menu tab.
   useEffect(() => {
     const onTab = (e: Event) => {
       const id = (e as CustomEvent<string>).detail
-      if (MENU.some((c) => c.id === id)) setActive(id)
+      if (MENU.some((c) => c.id === id)) selectCategory(id, false)
     }
     window.addEventListener(MENU_TAB_EVENT, onTab)
     return () => window.removeEventListener(MENU_TAB_EVENT, onTab)
@@ -37,20 +65,48 @@ export default function Menu() {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
     e.preventDefault()
     const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + MENU.length) % MENU.length
-    setActive(MENU[next].id)
+    selectCategory(MENU[next].id)
     document.getElementById(`tab-${MENU[next].id}`)?.focus()
   }
 
-  // Group items under optional sub-headings, preserving order.
-  const groups: { name?: string; items: MenuItem[] }[] = []
-  for (const item of category.items) {
-    const last = groups[groups.length - 1]
-    if (last && last.name === item.group) last.items.push(item)
-    else groups.push({ name: item.group, items: [item] })
-  }
+  useEffect(() => {
+    setDishIndex(0)
+  }, [category.id])
+
+  useEffect(() => {
+    setShowInfo(false)
+    const timer = window.setTimeout(() => setShowInfo(true), 820)
+    return () => window.clearTimeout(timer)
+  }, [category.id, dishIndex])
+
+  useEffect(() => {
+    if (dishCount < 2 || isAutoPaused) return
+    const rotator = window.setInterval(() => {
+      setDishIndex((prev) => (prev + 1) % dishCount)
+    }, AUTO_SCROLL_MS)
+    return () => window.clearInterval(rotator)
+  }, [category.id, dishCount, isAutoPaused])
+
+  useEffect(() => {
+    return () => {
+      if (pauseTimer.current !== null) window.clearTimeout(pauseTimer.current)
+    }
+  }, [])
+
+  const railPhotos = [
+    PHOTOS.wings,
+    PHOTOS.stew,
+    PHOTOS.cocktail,
+    PHOTOS.lounge,
+    PHOTOS.indoor,
+    PHOTOS.bar,
+  ]
+
+  const prevDish = () => selectDish((dishIndex - 1 + dishCount) % dishCount)
+  const nextDish = () => selectDish((dishIndex + 1) % dishCount)
 
   return (
-    <section id="menu" className="section">
+    <section id="menu" className="section section--menu">
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">The Menu</p>
@@ -60,7 +116,7 @@ export default function Menu() {
           </p>
         </header>
 
-        <div className="carte reveal">
+        <div className="menu-stage reveal">
           <div className="tabs" role="tablist" aria-label="Menu categories">
             {MENU.map((c, i) => (
               <button
@@ -72,7 +128,7 @@ export default function Menu() {
                 aria-controls="menu-panel"
                 tabIndex={active === c.id ? 0 : -1}
                 className={`tab${active === c.id ? ' is-active' : ''}`}
-                onClick={() => setActive(c.id)}
+                onClick={() => selectCategory(c.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
               >
                 {c.title}
@@ -80,66 +136,65 @@ export default function Menu() {
             ))}
           </div>
 
-          <div
-            id="menu-panel"
-            role="tabpanel"
-            aria-labelledby={`tab-${category.id}`}
-            className="carte__panel"
-          >
-            <aside className="carte__photo" aria-hidden="true">
-              {MENU.map((c) => (
-                <div key={c.id} className={`carte__shot${c.id === active ? ' is-active' : ''}`}>
-                  <Picture photo={c.photo} focus={c.focus} sizes="(min-width: 900px) 34vw, 100vw" />
-                </div>
-              ))}
-              <div className="carte__photo-shade" />
-              <p className="carte__photo-title">{category.title}</p>
-            </aside>
-
-            {/* key restarts the fade-in whenever the category changes */}
-            <div className="carte__body" key={category.id}>
-              <p className="carte__blurb">{category.blurb}</p>
-
-              {category.includes && (
-                <p className="carte__includes">{category.includes}</p>
-              )}
-
-              {groups.map((g, gi) => (
-                <div key={g.name ?? gi} className="carte__group">
-                  {g.name && (
-                    <>
-                      <h3 className="carte__group-title">{g.name}</h3>
-                      {category.groupNotes?.[g.name] && (
-                        <p className="carte__group-note">{category.groupNotes[g.name]}</p>
-                      )}
-                    </>
-                  )}
-                  <ul>
-                    {g.items.map((item, i) => (
-                      <li
-                        key={item.name}
-                        className="dish"
-                        style={{ '--i': i } as React.CSSProperties}
-                      >
-                        <div className="dish__main">
-                          <h4>
-                            {item.name}
-                            {item.badge && <span className="dish__badge">{item.badge}</span>}
-                          </h4>
-                          {item.note && <p>{item.note}</p>}
-                        </div>
-                        <Price item={item} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-
-              <p className="carte__foot">
-                Prices may change. Call <a href="tel:+27660161939">066 016 1939</a> to order or
-                confirm.
-              </p>
+          <div id="menu-panel" role="tabpanel" aria-labelledby={`tab-${category.id}`} className="menu-stage__panel">
+            <div className="menu-stage__visual" key={`${category.id}-${dishIndex}`} aria-hidden="true">
+              <span className="menu-stage__curve" />
+              <figure className="menu-stage__dish">
+                <Picture photo={category.photo} focus={category.focus} sizes="(min-width: 900px) 30vw, 58vw" />
+              </figure>
             </div>
+
+            <article className={`menu-stage__info${showInfo ? ' is-visible' : ''}`} aria-live="polite">
+              <p className="menu-stage__meta">
+                {category.title} • Dish {Math.min(dishIndex + 1, dishCount)} of {dishCount}
+              </p>
+              <h3>
+                {activeDish.name}
+                {activeDish.badge && <span className="dish__badge">{activeDish.badge}</span>}
+              </h3>
+              <p>{activeDish.note ?? category.blurb}</p>
+              <Price item={activeDish} />
+              {category.includes && <p className="menu-stage__includes">{category.includes}</p>}
+              {activeDish.group && category.groupNotes?.[activeDish.group] && (
+                <p className="menu-stage__group-note">{category.groupNotes[activeDish.group]}</p>
+              )}
+            </article>
+          </div>
+
+          <div className="menu-stage__rail-wrap" aria-label="Choose a dish">
+            <button type="button" className="menu-stage__nav" onClick={prevDish} aria-label="Previous dish">
+              ‹
+            </button>
+
+            <div className="menu-stage__rail">
+              {category.items.map((item, i) => (
+                <button
+                  key={`${item.name}-${i}`}
+                  type="button"
+                  className={`menu-stage__thumb${dishIndex === i ? ' is-active' : ''}`}
+                  onClick={() => selectDish(i)}
+                >
+                  <span className="menu-stage__thumb-image" aria-hidden="true">
+                    <Picture
+                      photo={railPhotos[i % railPhotos.length]}
+                      sizes="(min-width: 900px) 72px, 56px"
+                    />
+                  </span>
+                  <span className="menu-stage__thumb-name">{item.name}</span>
+                </button>
+              ))}
+            </div>
+
+            <button type="button" className="menu-stage__nav" onClick={nextDish} aria-label="Next dish">
+              ›
+            </button>
+          </div>
+
+          <div className="menu-stage__foot">
+            <p>
+              Prices may change. Call <a href="tel:+27660161939">066 016 1939</a> to order or
+              confirm.
+            </p>
           </div>
         </div>
       </div>

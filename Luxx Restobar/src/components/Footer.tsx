@@ -9,7 +9,10 @@ export default function Footer() {
       <div className="container footer__grid">
         <div>
           <p className="logo logo--footer">
-            LUXX <span>RESTOBAR</span>
+            <span className="logo__text" aria-hidden="true">
+              <span className="logo__word">𝓛𝓾𝔁𝔁</span>
+              <span className="logo__sub">RESTOBAR</span>
+            </span>
           </p>
           <p className="footer__tag">
             Authentic South African flavour, late-night Midrand vibes.
