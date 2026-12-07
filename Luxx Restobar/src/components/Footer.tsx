@@ -1,5 +1,6 @@
 import { BUSINESS } from '../data'
 import { WA_GENERAL } from '../lib'
+import { brandize } from './BrandWord'
 
 const YEAR = new Date().getFullYear()
 
@@ -57,7 +58,7 @@ export default function Footer() {
 
       <div className="container footer__legal">
         <p>
-          © {YEAR} Luxx Restobar · Shop B24, Carlswald Decor Centre,
+          © {YEAR} {brandize('Luxx Restobar')} · Shop B24, Carlswald Decor Centre,
           Midrand
         </p>
       </div>

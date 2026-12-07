@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PHOTOS, SERVICES } from '../data'
-import { getOpenStatus, todayHoursText } from '../lib'
+import { getOpenStatus, tradingHoursSummary } from '../lib'
 import Picture from './Picture'
 
 const SLIDES = [
@@ -52,7 +52,7 @@ export default function Hero() {
           <span className="status__dot" aria-hidden="true" />
           <strong>{status.headline}</strong> {status.detail}
           <span className="status__sep" aria-hidden="true">·</span>
-          <span>{todayHoursText()}</span>
+          <span>{tradingHoursSummary()}</span>
           <span className="status__sep" aria-hidden="true">·</span>
           <span>Carlswald, Midrand</span>
         </p>

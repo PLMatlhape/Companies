@@ -1,4 +1,5 @@
 import { BUSINESS, HOURS, PHOTOS } from '../data'
+import { brandize } from './BrandWord'
 import Picture from './Picture'
 
 export default function Location() {
@@ -24,7 +25,7 @@ export default function Location() {
 
             <figure className="location__photo">
               <Picture photo={PHOTOS.frontCars} sizes="(min-width: 900px) 22vw, 100vw" />
-              <figcaption>Look for the glowing Luxx sign at Shop B24, Carlswald Decor Center.</figcaption>
+              <figcaption>{brandize('Look for the glowing Luxx sign at Shop B24, Carlswald Decor Center.')}</figcaption>
             </figure>
           </div>
 
