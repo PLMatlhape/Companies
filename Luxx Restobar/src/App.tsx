@@ -10,7 +10,7 @@ import Footer from './components/Footer'
 import MobileBar from './components/MobileBar'
 
 function App() {
-  // Fade-in on scroll. Falls back to showing everything for reduced motion.
+  // Replay reveal animations when elements leave and re-enter the viewport.
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>('.reveal')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,13 +21,14 @@ function App() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) {
+          if (e.isIntersecting && e.intersectionRatio >= 0.12) {
             e.target.classList.add('in')
-            io.unobserve(e.target)
+          } else {
+            e.target.classList.remove('in')
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: [0, 0.12, 0.35], rootMargin: '0px 0px -40px 0px' },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()

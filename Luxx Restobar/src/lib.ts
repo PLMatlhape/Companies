@@ -8,6 +8,16 @@ export const WA_GENERAL = waLink(
 )
 
 const TZ = 'Africa/Johannesburg'
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const
+const DAY_SHORT: Record<number, string> = {
+  0: 'Sun',
+  1: 'Mon',
+  2: 'Tue',
+  3: 'Wed',
+  4: 'Thu',
+  5: 'Fri',
+  6: 'Sat',
+}
 
 /** Current weekday (0 = Sun) and minutes since midnight in Johannesburg. */
 function nowInJoburg(date = new Date()) {
@@ -60,6 +70,33 @@ export function getOpenStatus(date = new Date()): OpenStatus {
 export const todayHoursText = (date = new Date()) => {
   const h = hoursFor(nowInJoburg(date).day)
   return `Today ${h.open} – ${h.close}`
+}
+
+export const tradingHoursSummary = () => {
+  const ordered = DAY_ORDER.map((day) => {
+    const hours = hoursFor(day)
+    return { day, open: hours.open, close: hours.close }
+  })
+
+  const groups: Array<{ start: number; end: number; open: string; close: string }> = []
+
+  for (const entry of ordered) {
+    const last = groups[groups.length - 1]
+    if (last && last.open === entry.open && last.close === entry.close) {
+      last.end = entry.day
+      continue
+    }
+    groups.push({ start: entry.day, end: entry.day, open: entry.open, close: entry.close })
+  }
+
+  const rangeLabel = (start: number, end: number) => {
+    if (start === end) return DAY_SHORT[start]
+    return `${DAY_SHORT[start]}–${DAY_SHORT[end]}`
+  }
+
+  return groups
+    .map((group) => `${rangeLabel(group.start, group.end)} ${group.open} – ${group.close}`)
+    .join(' · ')
 }
 
 /** 30-minute booking slots for a given YYYY-MM-DD date string. */

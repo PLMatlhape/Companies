@@ -26,6 +26,13 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
   const close = () => setOpen(false)
 
   return (
@@ -33,7 +40,10 @@ export default function Nav() {
       <div className="container nav__bar">
         <a href="#top" className="logo" onClick={close} aria-label="Luxx Restobar, back to top">
           <span className="logo__text" aria-hidden="true">
-            <span className="logo__word">𝓛𝓾𝔁𝔁</span>
+            <span className="logo__mark">
+              <span className="logo__lead">𝓛</span>
+              <span className="logo__tail">𝓾𝔁𝔁</span>
+            </span>
             <span className="logo__sub">RESTOBAR</span>
           </span>
         </a>
@@ -73,8 +83,13 @@ export default function Nav() {
         </div>
       </div>
 
-      <div id="mobile-menu" className={`nav__panel${open ? ' is-open' : ''}`} hidden={!open}>
-        <nav className="container" aria-label="Mobile">
+      <div
+        id="mobile-menu"
+        className={`nav__panel${open ? ' is-open' : ''}`}
+        aria-hidden={!open}
+        onClick={close}
+      >
+        <nav aria-label="Mobile" onClick={(e) => e.stopPropagation()}>
           {LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={close}>
               {l.label}

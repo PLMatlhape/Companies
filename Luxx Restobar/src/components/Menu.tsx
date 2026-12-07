@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { MENU, PHOTOS, type MenuItem } from '../data'
+import { brandize } from './BrandWord'
 import Picture from './Picture'
 
 export const MENU_TAB_EVENT = 'luxx:menu-tab'
@@ -110,7 +111,7 @@ export default function Menu() {
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">The Menu</p>
-          <h2>Cooked slow. Served proud.</h2>
+          <h2 className="reveal motion-edge motion-edge--left">Cooked slow. Served proud.</h2>
           <p className="section__lead">
             Pick a category, scan the prices and come hungry. Prices in rand.
           </p>
@@ -149,10 +150,10 @@ export default function Menu() {
                 {category.title} • Dish {Math.min(dishIndex + 1, dishCount)} of {dishCount}
               </p>
               <h3>
-                {activeDish.name}
+                {brandize(activeDish.name)}
                 {activeDish.badge && <span className="dish__badge">{activeDish.badge}</span>}
               </h3>
-              <p>{activeDish.note ?? category.blurb}</p>
+              <p>{brandize(activeDish.note ?? category.blurb)}</p>
               <Price item={activeDish} />
               {category.includes && <p className="menu-stage__includes">{category.includes}</p>}
               {activeDish.group && category.groupNotes?.[activeDish.group] && (
@@ -180,7 +181,7 @@ export default function Menu() {
                       sizes="(min-width: 900px) 72px, 56px"
                     />
                   </span>
-                  <span className="menu-stage__thumb-name">{item.name}</span>
+                  <span className="menu-stage__thumb-name">{brandize(item.name)}</span>
                 </button>
               ))}
             </div>

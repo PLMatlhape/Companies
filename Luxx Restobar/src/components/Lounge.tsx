@@ -1,5 +1,6 @@
 import { PHOTOS } from '../data'
 import { waLink } from '../lib'
+import { brandize } from './BrandWord'
 import Picture from './Picture'
 
 const CARDS = [
@@ -32,10 +33,9 @@ export default function Lounge() {
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">Groups & Weekend Lounge</p>
-          <h2>Bring everyone. We&rsquo;ll make room.</h2>
+          <h2 className="reveal motion-edge motion-edge--right">Bring everyone. We&rsquo;ll make room.</h2>
           <p className="section__lead">
-            From birthdays to business lunches, Luxx is built for the table that
-            keeps getting longer.
+            {brandize('From birthdays to business lunches, Luxx is built for the table that keeps getting longer.')}
           </p>
         </header>
 

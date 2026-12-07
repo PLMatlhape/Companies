@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PHOTOS, SERVICES } from '../data'
-import { getOpenStatus, todayHoursText } from '../lib'
+import { getOpenStatus, tradingHoursSummary } from '../lib'
 import Picture from './Picture'
 
 const SLIDES = [
@@ -15,6 +15,8 @@ const SLIDE_MS = 6500
 export default function Hero() {
   const [status, setStatus] = useState(getOpenStatus)
   const [slide, setSlide] = useState(0)
+  const heroLeadWords = ['Rich', '•', 'Vibrant', '•', 'African', 'Cuisine']
+  const heroAccentWords = ['Made', 'for', 'Midrand', 'Nights.']
 
   // Keep the badge honest if the page stays open across opening/closing time.
   useEffect(() => {
@@ -52,19 +54,39 @@ export default function Hero() {
           <span className="status__dot" aria-hidden="true" />
           <strong>{status.headline}</strong> {status.detail}
           <span className="status__sep" aria-hidden="true">·</span>
-          <span>{todayHoursText()}</span>
+          <span>{tradingHoursSummary()}</span>
           <span className="status__sep" aria-hidden="true">·</span>
           <span>Carlswald, Midrand</span>
         </p>
 
-        <h1 className="hero__title stagger" style={{ '--i': 1 } as React.CSSProperties}>
-          Authentic South African Flavour Meets{' '}
-          <em>Late-Night Midrand Vibes.</em>
+        <h1 className="hero__title motionsense-title reveal" aria-label="Rich. Vibrant. African Cuisine. Made for Midrand Nights.">
+          <span className="motionsense-line" aria-hidden="true">
+            {heroLeadWords.map((word, i) => (
+              <span
+                key={word}
+                className={`ms-word ${i % 2 === 0 ? 'from-left' : 'from-right'}`}
+                style={{ '--w': `${i * 90}ms` } as React.CSSProperties}
+              >
+                {word}
+              </span>
+            ))}
+          </span>{' '}
+          <em className="motionsense-line" aria-hidden="true">
+            {heroAccentWords.map((word, i) => (
+              <span
+                key={word}
+                className={`ms-word ${i % 2 === 0 ? 'from-right' : 'from-left'}`}
+                style={{ '--w': `${(heroLeadWords.length + i) * 90}ms` } as React.CSSProperties}
+              >
+                {word}
+              </span>
+            ))}
+          </em>
         </h1>
 
         <p className="hero__lead stagger" style={{ '--i': 2 } as React.CSSProperties}>
-          Hearty traditional cuisine, big sharing platters and a weekend lounge that
-          keeps going until 2 AM, all at Carlswald Decor Centre.
+          Bold traditional plates, vibrant sharing platters and weekend lounge energy
+          that carries into the early hours in Carlswald, Midrand.
         </p>
 
         <div className="hero__cta stagger" style={{ '--i': 3 } as React.CSSProperties}>

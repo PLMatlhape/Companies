@@ -72,7 +72,7 @@ export default function Reservation() {
       <div className="container book">
         <header className="section__head book__intro reveal">
           <p className="eyebrow">Reservations & Platters</p>
-          <h2>Book your table in under a minute.</h2>
+          <h2 className="reveal motion-edge motion-edge--right">Book your table in under a minute.</h2>
           <p className="section__lead">
             Fill in the details and we&rsquo;ll open WhatsApp with your request ready to
             send. Prefer to talk? Call{' '}
