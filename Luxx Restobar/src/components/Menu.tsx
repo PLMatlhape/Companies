@@ -111,7 +111,7 @@ export default function Menu() {
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">The Menu</p>
-          <h2>Cooked slow. Served proud.</h2>
+          <h2 className="reveal motion-edge motion-edge--left">Cooked slow. Served proud.</h2>
           <p className="section__lead">
             Pick a category, scan the prices and come hungry. Prices in rand.
           </p>

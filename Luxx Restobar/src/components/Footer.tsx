@@ -11,7 +11,10 @@ export default function Footer() {
         <div>
           <p className="logo logo--footer">
             <span className="logo__text" aria-hidden="true">
-              <span className="logo__word">𝓛𝓾𝔁𝔁</span>
+              <span className="logo__mark">
+                <span className="logo__lead">𝓛</span>
+                <span className="logo__tail">𝓾𝔁𝔁</span>
+              </span>
               <span className="logo__sub">RESTOBAR</span>
             </span>
           </p>

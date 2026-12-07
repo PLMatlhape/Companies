@@ -4,11 +4,11 @@ import Picture from './Picture'
 
 export default function Location() {
   return (
-    <section id="location" className="section">
+    <section id="location" className="section section--alt section--after-photo">
       <div className="container">
-        <header className="section__head">
+        <header className="section__head reveal">
           <p className="eyebrow">Location & Hours</p>
-          <h2>Find us at Shop B24, Carlswald Decor Center, Midrand.</h2>
+          <h2 className="reveal motion-edge motion-edge--left">Find us at Shop B24, Carlswald Decor Center, Midrand.</h2>
         </header>
 
         <div className="location">

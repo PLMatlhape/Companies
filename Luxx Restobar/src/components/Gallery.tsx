@@ -12,7 +12,7 @@ export default function Gallery() {
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">Atmosphere</p>
-          <h2>Warm light. Loud laughter. Good food.</h2>
+          <h2 className="reveal motion-edge motion-edge--left">Warm light. Loud laughter. Good food.</h2>
           <p className="section__lead">
             {brandize('A glimpse of the plates, the platters and the evening glow at Luxx.')}
           </p>
