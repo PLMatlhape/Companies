@@ -32,8 +32,10 @@ export default function Nav() {
     <header className={`nav${scrolled ? ' nav--solid' : ''}`}>
       <div className="container nav__bar">
         <a href="#top" className="logo" onClick={close} aria-label="Luxx Restobar, back to top">
-          <span className="logo__mark" aria-hidden="true">L</span>
-          LUXX <span>RESTOBAR</span>
+          <span className="logo__text" aria-hidden="true">
+            <span className="logo__word">𝓛𝓾𝔁𝔁</span>
+            <span className="logo__sub">RESTOBAR</span>
+          </span>
         </a>
 
         <nav className="nav__links" aria-label="Primary">

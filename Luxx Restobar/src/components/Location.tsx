@@ -1,35 +1,40 @@
-import { BUSINESS, HOURS } from '../data'
+import { BUSINESS, HOURS, PHOTOS } from '../data'
+import Picture from './Picture'
 
 export default function Location() {
   return (
     <section id="location" className="section">
       <div className="container">
-        <header className="section__head reveal">
+        <header className="section__head">
           <p className="eyebrow">Location & Hours</p>
-          <h2>Find us at Carlswald Decor Centre.</h2>
+          <h2>Find us at Shop B24, Carlswald Decor Center, Midrand.</h2>
         </header>
 
         <div className="location">
-          <div className="location__map reveal">
-            <iframe
-              title="Map showing Luxx Restobar at Carlswald Decor Centre, Midrand"
-              src={BUSINESS.mapEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div className="location__media">
+            <div className="location__map">
+              <iframe
+                title="Map showing Luxx Restobar at Shop B24, Carlswald Decor Center, Midrand"
+                src={BUSINESS.mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+
+            <figure className="location__photo">
+              <Picture photo={PHOTOS.frontCars} sizes="(min-width: 900px) 22vw, 100vw" />
+              <figcaption>Look for the glowing Luxx sign at Shop B24, Carlswald Decor Center.</figcaption>
+            </figure>
           </div>
 
-          <div className="location__info reveal">
+          <div className="location__info">
             <h3>Address</h3>
             <address>
               {BUSINESS.addressLines.map((l) => (
                 <span key={l}>{l}</span>
               ))}
             </address>
-            <a href={BUSINESS.mapLink} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
-              Get Directions
-            </a>
 
             <h3>Trading Hours</h3>
             <dl className="hours">
@@ -45,9 +50,8 @@ export default function Location() {
 
             <h3>Parking & Access</h3>
             <p>
-              Look for Shop B24 inside Carlswald Decor Centre, at the corner of Harry
-              Galaun Drive and Fifth Street. Need step-free access or a particular
-              table? Call or WhatsApp ahead and we&rsquo;ll arrange it.
+              Need step-free access or a particular table? Call or WhatsApp ahead and
+              we&rsquo;ll arrange it.
             </p>
 
             <h3>Call Us</h3>

@@ -1,31 +1,34 @@
+import { PHOTOS } from '../data'
 import { waLink } from '../lib'
+import Picture from './Picture'
 
 const CARDS = [
   {
     title: 'Birthday Tables',
     text: 'Reserve a table for your crew, bring the energy and leave the hosting to us.',
-    icon: '🥂',
   },
   {
     title: 'Corporate Friday Lunches',
     text: 'A relaxed spot for team lunches with proper food and room to talk.',
-    icon: '🍽️',
   },
   {
     title: 'Group Shisanyama Platters',
-    text: 'Mega platters built to share, ideal for celebrations and big appetites.',
-    icon: '🔥',
+    text: 'Chesanyama platters that feed 4 to 10, ideal for celebrations and big appetites.',
   },
   {
     title: 'Late-Night Sessions',
     text: 'Thursday to Sunday we stay open until 2:00 AM with drinks, music and good company.',
-    icon: '🌙',
   },
 ]
 
 export default function Lounge() {
   return (
-    <section id="lounge" className="section section--alt">
+    <section id="lounge" className="section lounge">
+      <div className="lounge__bg" aria-hidden="true">
+        <Picture photo={PHOTOS.lounge} focus="60% 50%" sizes="100vw" />
+        <div className="lounge__shade" />
+      </div>
+
       <div className="container">
         <header className="section__head reveal">
           <p className="eyebrow">Groups & Weekend Lounge</p>
@@ -37,10 +40,14 @@ export default function Lounge() {
         </header>
 
         <div className="cards">
-          {CARDS.map((c) => (
-            <article key={c.title} className="card reveal">
-              <span className="card__icon" aria-hidden="true">
-                {c.icon}
+          {CARDS.map((c, i) => (
+            <article
+              key={c.title}
+              className="card reveal"
+              style={{ '--d': `${i * 90}ms` } as React.CSSProperties}
+            >
+              <span className="card__num" aria-hidden="true">
+                0{i + 1}
               </span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
@@ -57,9 +64,9 @@ export default function Lounge() {
             href={waLink("Hi Luxx Restobar! I'd like to enquire about a group booking / platter.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--gold"
+            className="textlink"
           >
-            Enquire About a Group Booking
+            Enquire about a group booking <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
